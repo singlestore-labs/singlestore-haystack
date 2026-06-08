@@ -34,6 +34,7 @@
     - [Index configuration](#index-configuration)
     - [Retrieving documents](#retrieving-documents)
     - [More examples](#more-examples)
+- [Release](#release)
 - [License](#license)
 
 ## Overview
@@ -402,6 +403,29 @@ implementation [repository](https://github.com/singlestore-labs/singlestore-hays
 
 - [embedding_retrieval.py](https://github.com/singlestore-labs/singlestore-haystack/tree/main/examples/embedding_retrieval.py)
 - [hybrid_retrieval.py](https://github.com/singlestore-labs/singlestore-haystack/tree/main/examples/hybrid_retrieval.py)
+
+## Release
+
+Releases are fully automated. The only step required is to push a version tag.
+Use semantic versioning with a `v` prefix:
+
+```
+v<major>.<minor>.<patch>
+```
+
+Examples: `v1.0.0`, `v1.2.3`
+
+```bash
+git tag v1.0.1
+git push origin v1.0.1
+```
+
+The package version is derived from the tag (the leading `v` is stripped).
+Pushing a tag triggers the [Release workflow](.github/workflows/release.yml), which:
+
+1. Builds the package
+2. Creates a [GitHub Release](https://github.com/singlestore-labs/singlestore-haystack/releases) with auto-generated release notes
+3. Publishes the package to [PyPI](https://pypi.org/project/singlestore-haystack/)
 
 ## License
 
